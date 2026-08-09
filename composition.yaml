@@ -1,0 +1,90 @@
+# PLMM composition manifest: the model-side MMDG edge declarations of the
+# vercy.plmm node. The registry's edge records are derived from this file at
+# registration; once the Model Registration Record is accepted, the registry
+# is the normative statement of these edges.
+#
+# Binding notes (adopted by reference, not restated):
+# - Node identity is the publisher-prefixed registry id plus Canonical
+#   Semantic Name plus Namespace (ARCH-003), versioned per ARCH-002. The
+#   semantic pin is the Semantic Fingerprint per ARCH-009; a byte hash is
+#   never the semantic pin.
+# - Edge vocabulary: composes | references | masters-link |
+#   deprecated-in-favor-of. Mastership is expressed by reference to the
+#   ARCH-018 register, never as a free graph edge.
+# - edge_type and compositional_role answer different questions: edge_type
+#   is the kind of relationship; compositional_role is how the target
+#   participates in the composition, bound to the ARCH-016 role vocabulary
+#   (R1-R8). compositional_role is required on composes edges and never
+#   repeats the edge type. references edges name the exported kinds they
+#   reference, so export coverage is mechanically checkable.
+# - The node role field holds the triad core | landscape | kernel.
+# - Resolution is Minimal Version Selection: declared_min is the sole
+#   resolver input, and the resolved version of each model is the per-model
+#   maximum of declared minimums across the composition. Any version_range
+#   below is a publish-time validation predicate enforced by the V-gates
+#   (V0-V5) and is never a resolver input. Major versions are distinct
+#   registry identities (for example aismm@4 beside aismm@5).
+# - A resolved composition is pinned by a Twin Composition Snapshot:
+#   {registry id, version, semantic_fingerprint} per resolved model.
+
+manifest_kind: mmdg-composition
+manifest_version: "1.0.0"
+
+node:
+  id: vercy.plmm
+  csn: product-landscape-meta-model
+  namespace: plmm
+  version: "0.2.0"
+  role: landscape                # triad: core | landscape | kernel
+  display_alias: PLMM            # non-normative display alias (registry id plus CSN is the identity)
+  status: active                 # active | deprecated (successor via a deprecated-in-favor-of edge)
+  semantic_fingerprint: null     # computed per ARCH-009 at registration
+  sync_contract:
+    mode: git                    # git | webhook | event_stream | cdc | poll
+    freshness: PT24H             # ISO-8601 duration
+
+edges:
+
+  # The product-internals Core model. PLMM composes it: every product in the
+  # landscape federates exactly one AISMM instance via layer 07.
+  - from: vercy.plmm
+    to: orkestron.aismm
+    edge_type: composes
+    compositional_role: R2                 # ARCH-016 role vocabulary (R1-R8); required on composes edges
+    declared_min: "3.1.0"                  # MVS input: the sole resolver input for this edge
+    version_range: ">=3.1.0 <4.0.0"        # V-gate predicate only, never a resolver input
+    contract_ref: 07-federation/aismm-federation.layer.md
+    declared_by: vercy.plmm
+    observed_at: "2026-08-09"
+    fingerprint_at_registration: null      # stamped per ARCH-009 when the edge is registered
+
+  # The public Core meta-model for professional intelligence. Its
+  # restricted-access source specification is recorded as provenance in the
+  # vercy.apmm registry entry, not here.
+  - from: vercy.plmm
+    to: vercy.apmm
+    edge_type: references
+    kinds: [role, task]                    # exported kinds this edge references (export-coverage input)
+    declared_min: "0.1.0"                  # matches the minimum in the Model Registration Record
+    version_range: null
+    contract_ref: 10-semantic-routing/semantic-routing.layer.md
+    declared_by: vercy.plmm
+    observed_at: "2026-08-09"
+    fingerprint_at_registration: null
+
+# ---------------------------------------------------------------------------
+# Anticipated bindings: non-normative commentary, deliberately NOT edges.
+#
+# PLMM anticipates references into adjacent Core domains whose registry ids
+# do not exist yet (placeholder aliases: vmm, kmm, smm). The admission gate
+# rejects dangling endpoints, so these cannot be drawn as edge records until
+# a Model Registration Record exists for each target. This block is comment
+# text only: it is excluded from validation, carries no normative meaning,
+# and the expansion and scope of these placeholders are fixed by the
+# registry, not by this file.
+#
+#   anticipated:
+#     - to: vmm    # edge_type: references, once registered
+#     - to: kmm    # edge_type: references, once registered
+#     - to: smm    # edge_type: references, once registered
+# ---------------------------------------------------------------------------

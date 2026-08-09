@@ -1,0 +1,68 @@
+# PLMM repository traversal manifest, conformant to ARCH-017 (traversal and
+# layout). This file is the machine entry point for walking the repository:
+# it names the bootstrap document, the canonical layer order, and the kind
+# rules that classify documents.
+
+manifest_kind: traversal-manifest
+conforms_to: ARCH-017
+
+model: vercy.plmm
+version: "0.2.0"
+
+# The bootstrap document: where any traversal (human or agent) starts.
+bootstrap: README.md
+
+# Companion manifests.
+composition: composition.yaml   # MMDG edge declarations (see ARCH-016)
+
+# The eleven layers, in canonical walk order. Directories are layers; each
+# holds one or more *.layer.md documents.
+layers:
+  - dir: 01-products
+    name: Products
+  - dir: 02-relationships
+    name: Relationships
+  - dir: 03-capabilities
+    name: Capabilities
+  - dir: 04-processes
+    name: Processes
+  - dir: 05-operations
+    name: Operations
+  - dir: 06-governance
+    name: Governance
+  - dir: 07-federation
+    name: AISMM Federation
+  - dir: 08-change
+    name: Change and Evolution
+  - dir: 09-consistency
+    name: Consistency and Trust
+  - dir: 10-semantic-routing
+    name: Semantic Routing
+  - dir: 11-portfolio
+    name: Portfolio Landscape
+
+# Kind rules: how a traversal classifies files it encounters.
+kind_rules:
+  - pattern: "README.md"
+    kind: bootstrap
+  - pattern: "composition.yaml"
+    kind: mmdg-composition
+  - pattern: "manifest.yaml"
+    kind: traversal-manifest
+  - pattern: "**/*.layer.md"
+    kind: layer-document
+    shape: [Purpose, Questions, Blocks-or-Structure]
+  - pattern: "CHANGELOG.md"
+    kind: changelog
+  - pattern: "MIGRATION-*.md"
+    kind: migration-note
+
+# Canonical walk: bootstrap, then composition, then layers in numeric order
+# (01 through 11), then supporting documents. Cross-model traversal beyond
+# this repository follows the MMDG edges in composition.yaml.
+traversal:
+  order:
+    - bootstrap
+    - mmdg-composition
+    - layer-document
+  layer_order: numeric-ascending

@@ -1,0 +1,11 @@
+PLMM (Product Landscape Meta-Model)
+Copyright 2026 Victor Bolshakov and PLMM contributors
+
+This product includes specifications developed at orkestron.ai
+(https://orkestron.ai/).
+
+PLMM is the federation-level meta-model of the Orkestron ecosystem and
+federates AISMM (https://github.com/orkestron-ai/software-meta-model).
+
+Licensed under the Apache License, Version 2.0. See LICENSE for the full
+text of the license.
