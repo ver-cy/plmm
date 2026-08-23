@@ -48,7 +48,7 @@ edges:
   # The product-internals Core model. PLMM composes it: every product in the
   # landscape federates exactly one AISMM instance via layer 07.
   - from: vercy.plmm
-    to: orkestron.aismm
+    to: vercy.aismm
     edge_type: composes
     compositional_role: R2                 # ARCH-016 role vocabulary (R1-R8); required on composes edges
     declared_min: "3.1.0"                  # MVS input: the sole resolver input for this edge

@@ -57,7 +57,7 @@ architectural chain is superseded.
 
 A new file, [`composition.yaml`](./composition.yaml), declares PLMM's MMDG
 edges as the model-side declaration from which the registry's edge records
-are derived at registration. It **composes** `orkestron.aismm` (with
+are derived at registration. It **composes** `vercy.aismm` (with
 `declared_min: "3.1.0"` and `compositional_role: R2` per ARCH-016) and
 **references** `vercy.apmm` (referenced kinds `role` and `task`,
 `declared_min: "0.1.0"`). Each edge record carries

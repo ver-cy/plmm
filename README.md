@@ -4,7 +4,7 @@
   <a href="./LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache_2.0-blue.svg"></a>
   <img alt="PLMM version 0.2.0" src="https://img.shields.io/badge/PLMM-v0.2.0-1f6feb.svg">
   <img alt="Spec status: draft" src="https://img.shields.io/badge/status-draft-orange.svg">
-  <a href="https://github.com/orkestron-ai/software-meta-model"><img alt="Composes AISMM" src="https://img.shields.io/badge/composes-AISMM-7c5cff.svg"></a>
+  <a href="https://github.com/ver-cy/software-meta-model"><img alt="Composes AISMM" src="https://img.shields.io/badge/composes-AISMM-7c5cff.svg"></a>
 </p>
 
 <p align="center">
@@ -33,7 +33,7 @@
 human-readable and machine-readable way to describe an entire **portfolio of
 products** as one connected system.
 
-Where [AISMM](https://github.com/orkestron-ai/software-meta-model) models a
+Where [AISMM](https://github.com/ver-cy/software-meta-model) models a
 *single* software product in full context, PLMM models the **landscape between
 products**: which products exist, who owns them, which teams develop them,
 which business processes cross several systems, which dependencies exist
@@ -241,7 +241,7 @@ What PLMM v0.2.0 declares:
 
 | Edge | Target | Notes |
 |------|--------|-------|
-| `composes` | `orkestron.aismm` | The product-internals Core model. `declared_min: "3.1.0"`, `compositional_role: R2` (ARCH-016). |
+| `composes` | `vercy.aismm` | The product-internals Core model. `declared_min: "3.1.0"`, `compositional_role: R2` (ARCH-016). |
 | `references` | `vercy.apmm` | The public Core meta-model for professional intelligence; referenced kinds `role` and `task`; `declared_min: "0.1.0"`. Its restricted-access source specification is recorded as provenance in its registry entry. |
 | anticipated (no edge) | adjacent Core domains | Placeholder aliases (`vmm`, `kmm`, `smm`) are recorded as **non-normative commentary** in `composition.yaml`, never as edge records: the admission gate rejects dangling endpoints, and these ids carry no meaning until their Model Registration Records exist. Their expansion and scope are fixed by the registry, not by this document. |
 
@@ -393,7 +393,7 @@ via issues and pull requests.
 Licensed under the [Apache License 2.0](./LICENSE). See [NOTICE](./NOTICE).
 
 PLMM is part of the Vercy meta-model family: a Landscape model that composes
-[AISMM](https://github.com/orkestron-ai/software-meta-model) (per product) and
+[AISMM](https://github.com/ver-cy/software-meta-model) (per product) and
 supplies routing hints to the enterprise composition kernel. The machinery it
 binds to (ARCH-002, ARCH-003, ARCH-009, ARCH-014, ARCH-016, ARCH-017,
 ARCH-018, FED-011 through FED-014, CORE-009, CORE-012, V0-V5) is defined by

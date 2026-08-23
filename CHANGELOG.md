@@ -33,7 +33,7 @@ The Vercy Landscape reframe. Draft status retained.
 ### Added
 - `composition.yaml`: the MMDG composition manifest, the model-side
   declaration from which registry edge records are derived at registration.
-  Composes `orkestron.aismm` (`declared_min: "3.1.0"`,
+  Composes `vercy.aismm` (`declared_min: "3.1.0"`,
   `compositional_role: R2` per ARCH-016); references `vercy.apmm`
   (referenced kinds `role` and `task`, `declared_min: "0.1.0"`). Edge records
   carry `{from, to, edge_type, declared_min, version_range?,
